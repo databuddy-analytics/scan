@@ -147,7 +147,7 @@ const routeArrow = / -> /;
 const packageManifest = /(?:^|\/)package\.json$/;
 const procedureCall =
 	/\b[\w$]+\.(\w+)\.(\w+)\.(?:mutationOptions|queryOptions|infiniteOptions|call|mutate|mutateAsync)\b/g;
-const pastTense: Record<string, string> = {
+const pastTense: Record<string, string> = Object.assign(Object.create(null), {
 	create: "created",
 	add: "added",
 	new: "created",
@@ -237,13 +237,13 @@ const pastTense: Record<string, string> = {
 	allow: "allowed",
 	compile: "compiled",
 	discard: "discarded",
-};
-const methodTense: Record<string, string> = {
+});
+const methodTense: Record<string, string> = Object.assign(Object.create(null), {
 	post: "created",
 	put: "updated",
 	patch: "updated",
 	delete: "deleted",
-};
+});
 const fillerWords = new Set([
 	"a",
 	"an",

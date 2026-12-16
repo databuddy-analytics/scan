@@ -1020,6 +1020,23 @@ export const better = betterAuth({
 	);
 });
 
+test("inherited Object.prototype names are not treated as verbs", () => {
+	const source = "save({ name })";
+	assert.doesNotThrow(() =>
+		suggestEvent("app/team/page.tsx", "Button.onClick handleConstructor", source)
+	);
+	assert.doesNotThrow(() =>
+		suggestEvent("app/team/page.tsx", "Button.onClick formatToString", source)
+	);
+	assert.doesNotThrow(() =>
+		suggestEvent("app/team/page.tsx", "Button.onClick valueOf", source)
+	);
+	assert.equal(
+		suggestEvent("app/links/route.ts", "constructor", "")?.name?.includes("function"),
+		undefined
+	);
+});
+
 test("a finding gets a past-tense snake_case event name and only enum-like properties", () => {
 	const name = (label: string, source = "", path = "app/billing/page.tsx") =>
 		suggestEvent(path, label, source)?.name;
